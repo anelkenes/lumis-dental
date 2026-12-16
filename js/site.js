@@ -1,10 +1,10 @@
 (function () {
   'use strict';
-  var WA = '77000000000'; // плейсхолдер: заменить на номер клиники
+  var WA = '77017672256';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var wa = function (text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); };
+  var wa = function () { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Здравствуйте! Хочу такой сайт'); };
 
   /* WhatsApp-ссылки с готовым текстом */
   $$('[data-wa]').forEach(function (a) { a.href = wa(a.getAttribute('data-wa')); });
