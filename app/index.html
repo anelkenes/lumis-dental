@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Lumis</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1B5CF0">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/onest-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="app.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body class="app">
+<div class="phone">
+
+  <header class="top">
+    <span class="logo logo--sm"><svg class="logo__mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.2 3.5c-2.3 0-4 1.8-4 4.4 0 1.7.5 3 1 4.6.5 1.7.7 3.2 1 5 .2 1.5.8 2.9 1.9 2.9 1.3 0 1.4-1.9 1.9-3.6.3-1.1.9-1.7 2-1.7s1.7.6 2 1.7c.5 1.7.6 3.6 1.9 3.6 1.1 0 1.7-1.4 1.9-2.9.3-1.8.5-3.3 1-5 .5-1.6 1-2.9 1-4.6 0-2.6-1.7-4.4-4-4.4-1.6 0-2.4.9-4.8.9S8.8 3.5 7.2 3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="logo__name">Lumis</span></span>
+    <span class="badge">Демо</span>
+  </header>
+
+  <main class="screens">
+    <!-- Записаться -->
+    <section class="screen" id="s-book" aria-labelledby="h-book">
+      <h1 id="h-book">Записаться</h1>
+      <p class="hello" id="hello">Выберите услугу, день и время.</p>
+
+      <form id="bookForm" novalidate>
+        <fieldset class="grp">
+          <legend>Услуга</legend>
+          <div class="opts" id="services"></div>
+        </fieldset>
+
+        <fieldset class="grp">
+          <legend>День</legend>
+          <div class="days" id="days" role="radiogroup" aria-label="День"></div>
+        </fieldset>
+
+        <fieldset class="grp">
+          <legend>Время</legend>
+          <div class="times" id="times" role="radiogroup" aria-label="Время"></div>
+        </fieldset>
+
+        <div class="grp" id="contact">
+          <label class="fld">Имя<input id="cName" type="text" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+          <label class="fld">Телефон<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label>
+        </div>
+
+        <p class="err" id="bookErr" role="alert" hidden></p>
+        <button class="btn btn--lg main" id="confirm" type="submit">Подтвердить запись</button>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <span class="done__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>Заявка отправлена</h2>
+        <p id="doneText"></p>
+        <p class="done__note">Администратор подтвердит запись в Telegram. Заявка уже в CRM со статусом «Новая».</p>
+        <button class="btn btn--ghost" id="again" type="button">Записаться ещё раз</button>
+      </div>
+    </section>
+
+    <!-- Бонусы -->
+    <section class="screen" id="s-bonus" aria-labelledby="h-bonus" hidden>
+      <h1 id="h-bonus">Бонусы</h1>
+      <div class="card">
+        <div class="card__top"><span>Карта пациента</span><span>Lumis</span></div>
+        <div class="card__pts"><b>740</b><span>баллов</span></div>
+        <div class="card__bar" role="progressbar" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="740" aria-label="Прогресс до подарка"><i style="width:74%"></i></div>
+        <p class="card__next">Ещё 260 баллов до подарка: чистка в подарок</p>
+      </div>
+      <ul class="rules">
+        <li><b>5%</b><span>баллами с каждой оплаты</span></li>
+        <li><b>1 000</b><span>баллов на профессиональную чистку в подарок</span></li>
+        <li><b>200</b><span>баллов за друга, который пришёл по вашей рекомендации</span></li>
+      </ul>
+      <h2 class="sub">История начислений</h2>
+      <ul class="hist">
+        <li><span>Лечение кариеса</span><b>+900</b></li>
+        <li><span>Профессиональная чистка</span><b>+750</b></li>
+        <li><span>Списано на отбеливание</span><b class="minus">−1 000</b></li>
+        <li><span>Друг по рекомендации</span><b>+200</b></li>
+      </ul>
+    </section>
+
+    <!-- Мои визиты -->
+    <section class="screen" id="s-visits" aria-labelledby="h-visits" hidden>
+      <h1 id="h-visits">Мои визиты</h1>
+      <h2 class="sub">Предстоящие</h2>
+      <ul class="visits" id="upcoming"></ul>
+      <h2 class="sub">Прошедшие</h2>
+      <ul class="visits">
+        <li><div class="v__d"><b>18</b><span>ноя</span></div><div><b>Профессиональная чистка</b><span>Д-р Сабина А. · +750 баллов</span></div></li>
+        <li><div class="v__d"><b>3</b><span>окт</span></div><div><b>Лечение кариеса, зуб 36</b><span>Д-р Арман К. · +900 баллов</span></div></li>
+        <li><div class="v__d"><b>12</b><span>авг</span></div><div><b>Консультация и осмотр</b><span>Д-р Сабина А.</span></div></li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Разделы">
+    <button type="button" data-tab="book" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Записаться</button>
+    <button type="button" data-tab="bonus"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10.5h17M12 6v14M12 6c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Бонусы</button>
+    <button type="button" data-tab="visits"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Мои визиты</button>
+  </nav>
+</div>
+
+<script src="../js/crm-store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

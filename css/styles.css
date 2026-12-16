@@ -318,3 +318,7 @@ p { text-wrap: pretty; }
   .btn--sm svg { width: 22px; height: 22px; }
   .logo__name { font-size: 1.1875rem; }
 }
+
+/* Незаметная ссылка на демо CRM в футере */
+.ftr__demo { color: var(--muted); text-decoration: underline; text-decoration-color: rgba(10, 26, 59, .25); text-underline-offset: 3px; transition: color .2s; }
+.ftr__demo:hover { color: var(--blue); }

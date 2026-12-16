@@ -116,6 +116,13 @@
       if (!okName || !okPhone) { (okName ? phone : name).focus(); return; }
       var text = 'Здравствуйте! Меня зовут ' + name.value.trim() + '. Хочу записаться: ' +
         service.value.toLowerCase() + '. Мой телефон: ' + phone.value.trim() + '.';
+      /* Демо мини-CRM: та же заявка сохраняется и появляется в /admin/ */
+      if (window.LumisCRM) {
+        try {
+          window.LumisCRM.add({ name: name.value, phone: phone.value, service: service.value, source: 'site' });
+          if (window.LumisCRM.sendToTelegram) window.LumisCRM.sendToTelegram({ name: name.value, phone: phone.value, service: service.value, source: 'site' });
+        } catch (e) {}
+      }
       window.open(wa(text), '_blank', 'noopener');
     });
     ['name', 'phone'].forEach(function (n) {

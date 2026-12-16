@@ -1,0 +1,88 @@
+/* Lumis · Telegram Mini App. Мобильная раскладка до 430px, синий и белый, без теней. */
+[hidden] { display: none !important; }
+.app { background: #F4F7FC; font-size: 16px; }
+.phone { position: relative; display: flex; flex-direction: column; max-width: 430px; min-height: 100dvh; margin: 0 auto; background: var(--white); }
+@media (min-width: 431px) { .phone { border-inline: 1px solid var(--line); } }
+
+.top { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.badge { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; font-size: .75rem; font-weight: 600; color: var(--blue); background: var(--tint); border: 1px solid rgba(27, 92, 240, .22); border-radius: 999px; }
+
+.screens { flex: 1; padding: 20px 16px calc(84px + env(safe-area-inset-bottom)); }
+.app h1 { font-size: 1.625rem; line-height: 1.15; }
+.hello { margin-top: 4px; color: var(--muted); font-size: .9375rem; }
+.sub { margin: 22px 0 10px; font-size: 1rem; font-weight: 650; }
+
+.grp { margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
+.grp legend { margin-bottom: 10px; padding: 0; font-size: .875rem; font-weight: 650; }
+.opts { display: grid; gap: 8px; }
+.opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 0 14px; font: inherit; font-size: .9688rem; font-weight: 500; text-align: left; color: var(--navy); background: var(--white); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.opt small { font-size: .8438rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.opt[aria-checked="true"] { border-color: var(--blue); background: var(--tint); color: var(--blue); }
+.opt[aria-checked="true"] small { color: var(--blue); }
+
+.days { display: flex; gap: 8px; overflow-x: auto; padding: 2px; margin: -2px; scrollbar-width: none; }
+.days::-webkit-scrollbar { display: none; }
+.day { flex: 0 0 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 68px; font: inherit; color: var(--navy); background: var(--white); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
+.day span { font-size: .75rem; color: var(--muted); }
+.day b { font-size: 1.1875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.day em { font-style: normal; font-size: .6875rem; color: var(--muted); }
+.day[aria-checked="true"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+.day[aria-checked="true"] span, .day[aria-checked="true"] em { color: rgba(255, 255, 255, .85); }
+
+.times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.time { height: 42px; font: inherit; font-size: .9375rem; font-weight: 550; font-variant-numeric: tabular-nums; color: var(--navy); background: var(--white); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.time[aria-checked="true"] { color: #fff; background: var(--blue); border-color: var(--blue); }
+.time:disabled { color: #A3AEC2; background: #F4F6FA; text-decoration: line-through; cursor: default; }
+
+.fld { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-size: .875rem; font-weight: 550; }
+.fld input { height: 48px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--navy); background: var(--white); border: 1px solid var(--line); border-radius: 12px; }
+.fld input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.err { margin-top: 12px; font-size: .875rem; font-weight: 550; color: #1449C4; }
+.main { width: 100%; margin-top: 18px; border-radius: 14px; }
+.in-tg .main { display: none; } /* в Telegram подтверждение через MainButton */
+
+.done { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 20px; padding: 22px 18px; border: 1px solid var(--line); border-radius: 18px; animation: up .3s var(--ease) both; }
+@keyframes up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.done__ico { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; background: var(--blue); border-radius: 50%; }
+.done__ico svg { width: 24px; height: 24px; }
+.done h2 { font-size: 1.25rem; }
+.done__note { font-size: .875rem; color: var(--muted); }
+.done .btn { margin-top: 6px; border-radius: 12px; }
+
+/* Бонусы */
+.card { margin-top: 18px; padding: 18px; color: #fff; background: var(--blue); border-radius: 20px; }
+.card__top { display: flex; justify-content: space-between; font-size: .8125rem; font-weight: 550; color: rgba(255, 255, 255, .85); }
+.card__pts { display: flex; align-items: baseline; gap: 8px; margin: 18px 0 16px; }
+.card__pts b { font-size: 2.75rem; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.card__pts span { font-size: .9375rem; }
+.card__bar { height: 8px; overflow: hidden; background: rgba(255, 255, 255, .28); border-radius: 8px; }
+.card__bar i { display: block; height: 100%; background: #fff; border-radius: 8px; transform-origin: left; animation: grow .9s var(--ease) both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+.card .card__next { margin-top: 10px; color: #fff; font-size: .875rem; font-weight: 550; }
+.rules { display: grid; gap: 0; margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; }
+.rules li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.rules li:last-child { border-bottom: 0; }
+.rules b { flex: 0 0 58px; white-space: nowrap; font-size: 1.125rem; font-weight: 700; color: var(--blue); font-variant-numeric: tabular-nums; }
+.rules span { font-size: .9063rem; }
+.hist li { display: flex; justify-content: space-between; padding: 11px 0; font-size: .9375rem; border-bottom: 1px solid var(--line); }
+.hist b { font-weight: 650; color: var(--blue); font-variant-numeric: tabular-nums; }
+.hist b.minus { color: var(--muted); }
+
+/* Визиты */
+.visits { display: grid; gap: 8px; }
+.visits li { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 16px; }
+.visits li > div:last-child { display: flex; flex-direction: column; min-width: 0; }
+.visits li > div:last-child b { font-weight: 600; }
+.visits li > div:last-child span { font-size: .8438rem; color: var(--muted); }
+.v__d { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 50px; height: 50px; background: var(--tint); border-radius: 12px; }
+.v__d b { font-size: 1.125rem; line-height: 1.1; color: var(--blue); font-variant-numeric: tabular-nums; }
+.v__d span { font-size: .7188rem; color: var(--blue); }
+.v__tag { margin-left: auto; font-size: .75rem; font-weight: 600; color: var(--blue); white-space: nowrap; }
+
+/* Нижние вкладки */
+.tabs { position: fixed; bottom: 0; left: 50%; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 430px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: var(--white); border-top: 1px solid var(--line); transform: translateX(-50%); }
+.tabs button { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 52px; padding: 6px 0; font: inherit; font-size: .75rem; font-weight: 550; color: var(--muted); background: none; border: 0; border-radius: 12px; cursor: pointer; }
+.tabs svg { width: 24px; height: 24px; }
+.tabs button[aria-current="page"] { color: var(--blue); }
+
+@media (prefers-reduced-motion: reduce) { .done, .card__bar i { animation: none; } }
